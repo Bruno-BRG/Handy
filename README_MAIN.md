@@ -2,18 +2,50 @@
 
 Sistema profissional para apresentar estímulos visuais enquanto grava sinais EEG com sincronização automática de marcadores.
 
-## 🚀 Quick Start (30 segundos)
+## 🚀 Instalação e Quick Start
+
+### 1️⃣ Pré-requisitos
+
+- **Python 3.7+** ([Download](https://www.python.org/downloads/))
+- **Git** ([Download](https://git-scm.com/))
+- 500MB de espaço em disco
+
+### 2️⃣ Clonar e Configurar
 
 ```bash
-# 1. Instalar
-pip install PyQt5 numpy pandas scipy requests 
+# Clonar o repositório
+git clone https://github.com/Bruno-BRG/Handy.git
+cd Handy
 
-# 2. Executar
-python app.py
+# Criar ambiente virtual
+python -m venv .venv
 
-# 3. Usar
-# Clique "Nova Tarefa" → "Iniciar Estímulos" → ESPAÇO para finalizar
+# Ativar ambiente virtual
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+
+# Instalar dependências
+pip install -r requirements.txt
 ```
+
+### 3️⃣ Executar a Aplicação
+
+```bash
+python app.py
+```
+
+### 4️⃣ Usar a Interface
+
+1. Clique em **"Nova Tarefa"**
+2. Preencha:
+   - **ID do Paciente**: ex. PAC001
+   - **Nome do Paciente**: ex. João Silva
+3. Clique em **"Iniciar Estímulos"**
+4. Janela fullscreen abrirá com estímulos visuais
+5. Pressione **ESPAÇO** para finalizar
+6. Arquivo CSV será salvo em `data/recordings/`
 
 ---
 
@@ -146,6 +178,22 @@ Formato: OpenBCI CSV com 34 colunas (16 EEG + metadata + marcadores)
 
 ---
 
+## 📋 Requisitos do Sistema
+
+- **Python**: 3.7+
+- **Disco**: 500MB livres
+- **RAM**: 4GB recomendado
+
+**Dependências principais:**
+- PyQt5 (5.15.11) - Interface gráfica
+- NumPy (2.0.2) - Processamento numérico
+- Pandas (2.3.3) - Análise de dados
+- SciPy (1.13.1) - Algoritmos científicos
+
+Todas estão listadas em `requirements.txt`
+
+---
+
 ## 🧪 Testes
 
 ```bash
@@ -174,30 +222,67 @@ python scripts/examples.py
 
 ---
 
-## 📖 Modo de Uso
+## 📖 Modo de Uso Detalhado
 
-### Via Interface Gráfica (Recomendado)
+### Via Interface Gráfica (Recomendado) ✨
 
 ```bash
 python app.py
 ```
 
-1. Clique "Nova Tarefa"
-2. Preencha ID e Nome do paciente
-3. Clique "Iniciar Estímulos"
-4. Janela em fullscreen abre
-5. Pressione ESPAÇO para finalizar
-6. Arquivo CSV criado em `data/recordings/`
+**Passo a passo:**
 
-### Modo Programático
+| Passo | Ação | Detalhes |
+|-------|------|----------|
+| 1 | Clique "Nova Tarefa" | Abre diálogo de configuração |
+| 2 | Preencha os dados | ID e Nome do paciente |
+| 3 | Clique "Iniciar Estímulos" | Inicia a sessão |
+| 4 | Observe a tela | Estímulos visuais aparecem aleatoriamente |
+| 5 | Pressione ESPAÇO | Marca fim da tarefa (Tz) |
+| 6 | Verifique os dados | CSV salvo em `data/recordings/` |
+
+### Modo Programático 💻
+
+Para integração em scripts Python:
 
 ```python
 from src.core import EEGVisualTaskManager
 
+# Criar gerenciador
 manager = EEGVisualTaskManager()
-manager.initialize("PAC001", "João")
+
+# Inicializar com dados do paciente
+manager.initialize(patient_id="PAC001", patient_name="João Silva")
+
+# Iniciar tarefa
 manager.start_task()
+
+# Processar dados EEG (via callback)
+def on_eeg_sample(data):
+    manager.process_eeg_sample(data)
+    print(f"Amostra recebida: {data[:16]}")  # 16 canais EEG
+
+# Conectar callback
+manager.on_eeg_sample_received.connect(on_eeg_sample)
 ```
+
+### Exemplos Práticos 🎯
+
+Execute os exemplos inclusos:
+
+```bash
+python scripts/examples.py
+```
+
+Escolha entre:
+1. **Interface gráfica completa** - Demonstração da UI
+2. **Modo programático simples** - Exemplo básico
+3. **Com callbacks** - Processamento de eventos
+4. **Com UDP receiver** - Aquisição de EEG
+5. **Simular dados** - Teste sem hardware
+6. **Múltiplas sessões** - Batch processing
+7. **Analisar dados** - Leitura de CSV salvo
+8. **Teste manual** - Debug interativo
 
 ---
 
